@@ -1,0 +1,14 @@
+search:
+  formats:
+    - html
+    - json
+
+server:
+  secret_key: "replace-via-SEARXNG_SECRET"
+
+engines:
+  - name: mcq qbank
+    engine: mcq_qbank
+    shortcut: mcq
+    timeout: 20.0
+    disabled: true
