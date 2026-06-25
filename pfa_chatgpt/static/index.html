@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medsy PFA Quiz</title>
+
+<style>
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  :root {
+    --bg:        #f7f6f3;
+    --surface:   #ffffff;
+    --border:    rgba(0,0,0,0.10);
+    --text:      #1a1a18;
+    --muted:     #6b6b67;
+    --hint:      #9e9e9a;
+
+    --green:     #1D9E75;
+    --green-bg:  #EAF3DE;
+    --green-txt: #27500A;
+
+    --red:       #A32D2D;
+    --red-bg:    #FCEBEB;
+    --red-txt:   #501313;
+
+    --amber:     #BA7517;
+    --amber-bg:  #FAEEDA;
+    --amber-txt: #633806;
+
+    --blue:      #185FA5;
+
+    --purple-bg: #EEEDFE;
+    --purple-txt:#3C3489;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+  }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--bg);
+    color: var(--text);
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 640px;
+  }
+
+  /* Header */
+
+  .header {
+    margin-bottom: 1.75rem;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    font-weight: normal;
+    letter-spacing: -0.01em;
+  }
+
+  .header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-family: system-ui, sans-serif;
+  }
+
+  /* Stats */
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+
+    margin-bottom: 1.5rem;
+  }
+
+  .stat {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    padding: 12px 14px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    color: var(--hint);
+    font-family: system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .green { color: var(--green); }
+  .blue  { color: var(--blue); }
+  .amber { color: var(--amber); }
+
+  /* Prediction Panel */
+
+  .prob-panel {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-md);
+
+    padding: 14px 16px;
+    margin-bottom: 1rem;
+
+    display: none;
+  }
+
+  .prob-panel-label {
+    font-size: 11px;
+    color: var(--hint);
+    font-family: system-ui, sans-serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .prob-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 7px;
+
+    font-family: system-ui, sans-serif;
+  }
+
+  .prob-name {
+    font-size: 12px;
+    color: var(--muted);
+
+    width: 140px;
+    flex-shrink: 0;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .prob-track {
+    flex: 1;
+    height: 5px;
+    background: var(--bg);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .prob-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--green);
+    transition: width 0.45s cubic-bezier(.4,0,.2,1);
+  }
+
+  .prob-pct {
+    width: 36px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* Question Card */
+
+  .q-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-md);
+
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .q-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+
+    margin-bottom: 1rem;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-family: system-ui, sans-serif;
+
+    padding: 3px 9px;
+
+    border-radius: 20px;
+    font-weight: 500;
+  }
+
+  .b-subj {
+    background: var(--purple-bg);
+    color: var(--purple-txt);
+  }
+
+  .b-diff {
+    background: var(--amber-bg);
+    color: var(--amber-txt);
+  }
+
+  .q-text {
+    font-size: 17px;
+    line-height: 1.65;
+
+    margin-bottom: 1.25rem;
+  }
+
+  /* Options */
+
+  .options {
+    display: grid;
+    gap: 8px;
+  }
+
+  .opt {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    padding: 11px 15px;
+
+    text-align: left;
+    cursor: pointer;
+
+    font-size: 14px;
+    font-family: system-ui, sans-serif;
+
+    transition: background 0.12s;
+  }
+
+  .opt:hover:not(:disabled) {
+    background: var(--bg);
+  }
+
+  .opt:disabled {
+    cursor: default;
+  }
+
+  .opt.correct {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: var(--green-txt);
+  }
+
+  .opt.wrong {
+    background: var(--red-bg);
+    border-color: var(--red);
+    color: var(--red-txt);
+  }
+
+  .opt.reveal {
+    background: var(--green-bg);
+    border-color: var(--green);
+    color: var(--green-txt);
+  }
+
+  /* Feedback */
+
+  .feedback {
+    margin-top: 14px;
+    padding: 12px 15px;
+
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    line-height: 1.55;
+
+    font-family: system-ui, sans-serif;
+
+    display: none;
+  }
+
+  .feedback.correct {
+    background: var(--green-bg);
+    color: var(--green-txt);
+  }
+
+  .feedback.wrong {
+    background: var(--red-bg);
+    color: var(--red-txt);
+  }
+
+  /* Next */
+
+  .next-btn {
+    width: 100%;
+
+    padding: 11px;
+
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    cursor: pointer;
+
+    font-size: 14px;
+    font-family: system-ui, sans-serif;
+
+    display: none;
+    margin-bottom: 1rem;
+  }
+
+  .next-btn:hover {
+    background: var(--bg);
+  }
+
+  /* Dimension Grid */
+
+  .section-title {
+    font-size: 11px;
+    color: var(--hint);
+
+    font-family: system-ui, sans-serif;
+
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    margin-bottom: 10px;
+  }
+
+  .dim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .dim-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    padding: 10px 12px;
+
+    font-family: system-ui, sans-serif;
+  }
+
+  .dim-head {
+    font-size: 11px;
+    color: var(--hint);
+
+    margin-bottom: 4px;
+  }
+
+  .dim-mastery {
+    margin-top: 6px;
+  }
+
+  .dim-mastery-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dim-track {
+    flex: 1;
+    height: 5px;
+    background: var(--bg);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .dim-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--green);
+    transition: width 0.45s cubic-bezier(.4,0,.2,1);
+  }
+
+  .dim-pct {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--green);
+    width: 34px;
+    text-align: right;
+  }
+
+  .dim-sub {
+    font-size: 10px;
+    color: var(--hint);
+    margin-top: 3px;
+  }
+
+  .empty {
+    grid-column: 1/-1;
+
+    text-align: center;
+
+    padding: 2rem 1rem;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    font-family: system-ui, sans-serif;
+  }
+
+  .divider {
+    border: none;
+    border-top: 0.5px solid var(--border);
+
+    margin: 1.5rem 0;
+  }
+
+  .reset-link {
+    display: block;
+    text-align: center;
+
+    margin-top: 1rem;
+
+    font-size: 12px;
+    color: var(--hint);
+
+    font-family: system-ui, sans-serif;
+
+    cursor: pointer;
+    text-decoration: underline;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>Medsy knowledge quiz</h1>
+    <p>Multi-dimensional PFA tracks mastery across subjects and systems in real time.</p>
+  </div>
+
+  <div class="stats">
+
+    <div class="stat">
+      <div class="stat-label">Questions Attended</div>
+      <div class="stat-value" id="s-attempts">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">Correct</div>
+      <div class="stat-value green" id="s-correct">0</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">Accuracy</div>
+      <div class="stat-value blue" id="s-accuracy">—</div>
+    </div>
+
+    <div class="stat">
+      <div class="stat-label">P(correct)</div>
+      <div class="stat-value amber" id="s-prob">—</div>
+    </div>
+
+  </div>
+
+  <div class="prob-panel" id="prob-panel">
+    <div class="prob-panel-label">
+      Predicted P(correct) per dimension
+    </div>
+
+    <div id="prob-bars"></div>
+  </div>
+
+  <div id="q-area"></div>
+
+  <button class="next-btn" id="next-btn" onclick="nextQuestion()">
+    Next question →
+  </button>
+
+  <hr class="divider">
+
+  <div class="section-title">
+    Dimension PFA scores
+  </div>
+
+  <div class="dim-grid" id="dim-grid">
+    <div class="empty">
+      No data yet — answer some questions!
+    </div>
+  </div>
+
+  <span class="reset-link" onclick="resetSession()">
+    Reset session
+  </span>
+
+</div>
+
+<script>
+
+const DIM_LABELS = {
+  subject:'Subject',
+  thinking_level:'Thinking',
+  organ_system:'Organ',
+  disease_tag:'Disease'
+};
+
+const DIFF_LABELS = {
+  1:'L1 Easy',
+  2:'L2',
+  3:'L3 Medium',
+  4:'L4',
+  5:'L5 Hard'
+};
+
+let questions = [];
+let qIdx = 0;
+let answered = false;
+
+let stats = {
+  attempts: 0,
+  correct: 0
+};
+
+async function init() {
+  const res = await fetch('/api/questions');
+  questions = await res.json();
+  renderQuestion();
+}
+
+async function renderQuestion() {
+
+  answered = false;
+
+  document.getElementById('next-btn').style.display = 'none';
+
+  if (qIdx >= questions.length) {
+
+    document.getElementById('prob-panel').style.display = 'none';
+    document.getElementById('dim-grid').innerHTML = '';
+
+    const accuracy = stats.attempts > 0
+      ? Math.round(stats.correct / stats.attempts * 100)
+      : 0;
+
+    const profileRes = await fetch('/api/v1/pfa/student/{id}/profile');
+    const profile    = await profileRes.json();
+    const allScores  = profile.scores || [];
+
+    const DIM_TYPE_LABEL = {
+      subject:        'Subject',
+      topic:          'Topic',
+      competency:     'Competency',
+      thinking_level: 'Thinking Level',
+      organ_system:   'Organ System',
+      disease_tag:    'Disease',
+      general:        'Overall',
+    };
+    const DIM_TYPE_ORDER = ['subject','organ_system','disease_tag','thinking_level','topic','competency','general'];
+
+    const grouped = {};
+    for (const s of allScores) {
+      (grouped[s.dimension_type] = grouped[s.dimension_type] || []).push(s);
+    }
+
+    const summaryColor = accuracy >= 80 ? 'var(--green)' : accuracy >= 60 ? 'var(--amber)' : 'var(--red)';
+
+    const groupBlocks = DIM_TYPE_ORDER
+      .filter(dt => grouped[dt] && grouped[dt].length)
+      .map(dt => {
+        const rows = grouped[dt].map(s => {
+          const pct   = Math.round((s.normalised_mastery || 0) * 100);
+          const ws    = (s.weighted_successes || 0).toFixed(1);
+          const wf    = (s.weighted_failures  || 0).toFixed(1);
+          const fillColor = pct >= 70 ? 'var(--green)' : pct >= 40 ? 'var(--amber)' : 'var(--red)';
+          return `
+            <div style="margin-bottom:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+                <span style="font-size:13px;font-family:system-ui;">${s.dimension_value}</span>
+                <span style="font-size:12px;font-weight:600;color:${fillColor};font-family:system-ui;">${pct}%</span>
+              </div>
+              <div style="height:6px;background:var(--bg);border-radius:3px;overflow:hidden;">
+                <div style="height:100%;width:${pct}%;background:${fillColor};border-radius:3px;"></div>
+              </div>
+              <div style="font-size:10px;color:var(--hint);margin-top:3px;font-family:system-ui;">
+                WS ${ws}&nbsp;·&nbsp;WF ${wf}&nbsp;·&nbsp;${s.total_attempts} attempt${s.total_attempts !== 1 ? 's' : ''}
+              </div>
+            </div>
+          `;
+        }).join('');
+        return `
+          <div style="margin-bottom:1.25rem;">
+            <div style="font-size:10px;letter-spacing:0.05em;text-transform:uppercase;color:var(--hint);font-family:system-ui;margin-bottom:8px;">
+              ${DIM_TYPE_LABEL[dt] || dt}
+            </div>
+            ${rows}
+          </div>
+        `;
+      }).join('');
+
+    document.getElementById('q-area').innerHTML = `
+      <div class="q-card">
+        <div style="text-align:center;padding:1rem 0 1.5rem;">
+          <p style="font-size:2rem;margin-bottom:.5rem">🎓</p>
+          <p style="font-size:17px;margin-bottom:6px;">All ${questions.length} questions complete.</p>
+          <p style="font-size:13px;color:var(--muted);font-family:system-ui;">
+            Final accuracy:
+            <strong style="color:${summaryColor};">${accuracy}%</strong>
+            &nbsp;·&nbsp;${stats.correct} / ${stats.attempts} correct
+          </p>
+        </div>
+        <hr style="border:none;border-top:0.5px solid var(--border);margin-bottom:1.25rem;">
+        <div style="font-size:11px;letter-spacing:0.04em;text-transform:uppercase;color:var(--hint);font-family:system-ui;margin-bottom:1rem;">
+          Mastery by Dimension
+        </div>
+        ${allScores.length
+          ? groupBlocks
+          : '<p style="font-size:13px;color:var(--muted);font-family:system-ui;text-align:center;">No dimension data recorded.</p>'
+        }
+      </div>
+    `;
+
+    return;
+  }
+
+  const q = questions[qIdx];
+
+  const pred = await fetchPredict(q.question_id);
+
+  renderProbBars(q, pred);
+
+  updateProbStat(pred.probability);
+
+  document.getElementById('q-area').innerHTML = `
+    <div class="q-card">
+
+      <div class="q-meta">
+
+        <span class="badge b-subj">
+          ${q.subject}
+        </span>
+
+        <span class="badge b-diff">
+          ${DIFF_LABELS[q.difficulty]}
+        </span>
+
+      </div>
+
+      <div class="q-text">
+        ${q.text}
+      </div>
+
+      <div class="options">
+
+        ${q.options.map((o, i) => `
+          <button class="opt" onclick="selectAnswer(${i})">
+            ${o}
+          </button>
+        `).join('')}
+
+      </div>
+
+      <div class="feedback" id="feedback"></div>
+
+    </div>
+  `;
+}
+
+async function selectAnswer(chosen) {
+
+  if (answered) return;
+
+  answered = true;
+
+  const q = questions[qIdx];
+
+  const res = await fetch('/api/v1/pfa/attempt', {
+    method: 'POST',
+    headers: {
+      'Content-Type':'application/json'
+    },
+    body: JSON.stringify({
+      question_id: q.question_id,
+      chosen_index: chosen
+    })
+  });
+
+  const data = await res.json();
+
+  stats.attempts++;
+
+  if (data.correct) {
+    stats.correct++;
+  }
+
+  document.querySelectorAll('.opt').forEach((b, i) => {
+
+    b.disabled = true;
+
+    if (i === data.correct_index) {
+      b.classList.add('reveal');
+    }
+
+    if (i === chosen && !data.correct) {
+      b.classList.add('wrong');
+    }
+
+    if (i === chosen && data.correct) {
+      b.classList.add('correct');
+    }
+  });
+
+  const fb = document.getElementById('feedback');
+
+  fb.className = `feedback ${data.correct ? 'correct' : 'wrong'}`;
+
+  fb.innerHTML = `
+    <strong>
+      ${data.correct ? '✓ Correct' : '✗ Incorrect'}
+    </strong>
+    — ${data.explanation}
+  `;
+
+  fb.style.display = 'block';
+
+  renderStats(data.new_probability);
+
+  const pred = await fetchPredict(q.question_id);
+
+  renderProbBars(q, pred);
+
+  await renderDimGrid(q);
+
+  document.getElementById('next-btn').style.display = 'block';
+}
+
+function nextQuestion() {
+  qIdx++;
+  renderQuestion();
+  renderStats(null);
+}
+
+async function fetchPredict(qid) {
+
+  const res = await fetch('/api/v1/pfa/predict', {
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json'
+    },
+    body: JSON.stringify({
+      question_id: qid
+    })
+  });
+
+  return res.json();
+}
+
+function renderProbBars(q, pred) {
+
+  const panel = document.getElementById('prob-panel');
+
+  const dims = [
+    'subject',
+    'thinking_level',
+    'organ_system',
+    'disease_tag',
+    'general'
+  ];
+
+  const DIM_WEIGHTS = {
+    subject: 1.0,
+    topic: 0.5,
+    competency: 0.8,
+    thinking_level: 0.6,
+    organ_system: 0.7,
+    disease_tag: 0.4,
+    general: 0.3,
+  };
+
+  const rows = dims
+    .filter(d => q[d] || d === 'general')
+    .map(d => {
+
+      // dimension_scores[d] is now an object: {normalised_mastery, raw_mastery, ...}
+      const dimInfo = pred.dimension_scores[d] || {};
+      const normMastery = typeof dimInfo === 'object' ? (dimInfo.normalised_mastery || 0) : dimInfo;
+      const label = d === 'general' ? 'Overall Mastery' : `${DIM_LABELS[d]}: ${q[d]}`;
+
+      // Use normalised_mastery (0–1) directly as the bar width
+      const p = Math.round(normMastery * 100);
+
+      return `
+        <div class="prob-row">
+
+          <div class="prob-name">
+            ${label}
+          </div>
+
+          <div class="prob-track">
+            <div class="prob-fill" style="width:${p}%"></div>
+          </div>
+
+          <div class="prob-pct">
+            ${p}%
+          </div>
+
+        </div>
+      `;
+    })
+    .join('');
+
+  document.getElementById('prob-bars').innerHTML = rows;
+
+  panel.style.display = 'block';
+}
+
+function renderStats(newProb) {
+
+  document.getElementById('s-attempts').textContent =
+    stats.attempts;
+
+  document.getElementById('s-correct').textContent =
+    stats.correct;
+
+  document.getElementById('s-accuracy').textContent =
+    stats.attempts > 0
+      ? Math.round(stats.correct / stats.attempts * 100) + '%'
+      : '—';
+
+  if (newProb !== null && newProb !== undefined) {
+    updateProbStat(newProb);
+  }
+}
+
+function updateProbStat(p) {
+  document.getElementById('s-prob').textContent =
+    Math.round(p * 100) + '%';
+}
+
+async function renderDimGrid(currentQ) {
+
+  const res = await fetch('/api/v1/pfa/student/{id}/profile');
+
+  const data = await res.json();
+
+  const grid = document.getElementById('dim-grid');
+
+  if (!data.scores.length) {
+
+    grid.innerHTML = `
+      <div class="empty">
+        No data yet — answer some questions!
+      </div>
+    `;
+
+    return;
+  }
+
+  // Filter to only the dimensions relevant to the current question (including general)
+  const relevant = new Set([
+    currentQ.subject       && `subject:${currentQ.subject}`,
+    currentQ.thinking_level && `thinking_level:${currentQ.thinking_level}`,
+    currentQ.organ_system  && `organ_system:${currentQ.organ_system}`,
+    currentQ.disease_tag   && `disease_tag:${currentQ.disease_tag}`,
+    `general:overall`
+  ].filter(Boolean));
+
+  const scores = data.scores.filter(
+    s => relevant.has(`${s.dimension_type}:${s.dimension_value}`)
+  );
+
+  if (!scores.length) {
+
+    grid.innerHTML = `
+      <div class="empty">
+        No data yet — answer some questions!
+      </div>
+    `;
+
+    return;
+  }
+
+  grid.innerHTML = scores
+    .map(s => {
+      const pct   = Math.round((s.normalised_mastery || 0) * 100);
+      const label = DIM_LABELS[s.dimension_type] || s.dimension_type;
+      const ws    = (s.weighted_successes || 0).toFixed(1);
+      const wf    = (s.weighted_failures  || 0).toFixed(1);
+      return `
+        <div class="dim-card">
+          <div class="dim-head">
+            ${label}: ${s.dimension_value}
+          </div>
+          <div class="dim-mastery">
+            <div class="dim-mastery-row">
+              <div class="dim-track">
+                <div class="dim-fill" style="width:${pct}%"></div>
+              </div>
+              <div class="dim-pct">${pct}%</div>
+            </div>
+            <div class="dim-sub">WS ${ws} &nbsp;·&nbsp; WF ${wf} &nbsp;·&nbsp; ${s.total_attempts} attempt${s.total_attempts !== 1 ? 's' : ''}</div>
+          </div>
+        </div>
+      `;
+    })
+    .join('');
+}
+
+async function resetSession() {
+
+  await fetch('/api/reset');
+
+  stats = {
+    attempts:0,
+    correct:0
+  };
+
+  qIdx = 0;
+
+  const res = await fetch('/api/questions');
+
+  questions = await res.json();
+
+  renderStats(null);
+
+  document.getElementById('dim-grid').innerHTML = `
+    <div class="empty">
+      No data yet — answer some questions!
+    </div>
+  `;
+
+  renderQuestion();
+}
+
+init();
+
+</script>
+
+</body>
+</html>
