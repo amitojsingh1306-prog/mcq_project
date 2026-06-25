@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediGrade — AI Medical Test Evaluator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style type="text/tailwindcss">
+        @theme {
+            --font-serif: 'Instrument Serif', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body
+    class="font-sans text-[#1e293b] antialiased min-h-screen bg-[#f7faff] bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-50/70 via-[#f7faff] to-[#f7faff]">
+
+    <header class="w-full max-w-7xl mx-auto px-8 py-6 flex items-center justify-between">
+        <div class="flex items-center space-x-2 font-semibold text-xl tracking-tight text-slate-800">
+            <span class="text-blue-600 text-2xl">⚕</span>
+            <span class="font-medium tracking-tight">MediGrade</span>
+        </div>
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-500">
+            <a href="#" class="hover:text-blue-600 transition">Demo</a>
+            <a href="#" class="hover:text-blue-600 transition">How It Works</a>
+            <a href="#" class="hover:text-blue-600 transition">Categories</a>
+            <a href="#" class="hover:text-blue-600 transition">Contact</a>
+        </nav>
+        <a href="#"
+            class="border border-blue-200 bg-white/80 hover:bg-blue-50 text-slate-700 px-5 py-2.5 rounded-xl text-sm font-medium transition shadow-xs backdrop-blur-md">
+            Open Dashboard
+        </a>
+    </header>
+
+    <section class="max-w-4xl mx-auto text-center px-6 pt-24 pb-16">
+        <div
+            class="inline-flex items-center gap-2 bg-blue-50/80 border border-blue-100 text-blue-600 px-4 py-1.5 rounded-full text-xs font-medium mb-10 shadow-xs backdrop-blur-xs">
+            ★ Grading surgery exams just got effortless
+        </div>
+
+        <h1 class="font-serif text-7xl md:text-8xl text-slate-900 leading-[0.95] tracking-tight">
+            Welcome back, <br><span class="italic text-blue-600 font-light">Professor.</span>
+        </h1>
+
+        <p class="text-[11px] uppercase tracking-widest text-slate-400 font-bold mt-10 mb-6">
+            AI Co-Evaluator
+        </p>
+
+        <p class="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed font-normal">
+            Every MCQ gets sorted into <span class="text-emerald-600 font-semibold">Correct</span>, <span
+                class="text-rose-500 font-semibold">Incorrect</span>, or <span
+                class="text-amber-500 font-semibold">Medically Uncertain</span> — so you can focus on what matters.
+        </p>
+
+        <div class="mt-12">
+            <a href="#preview"
+                class="text-xs font-semibold uppercase tracking-wider text-blue-600/80 hover:text-blue-700 transition inline-flex items-center gap-1.5">
+                See it in action
+                <svg class="w-3.5 h-3.5 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <section id="preview" class="max-w-5xl mx-auto px-6 py-16">
+        <div class="text-center mb-12">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-blue-500 block mb-2">Live Preview</span>
+            <h2 class="text-3xl font-semibold text-slate-800 tracking-tight">Watch the AI evaluate in real time</h2>
+            <p class="text-slate-500 text-sm mt-2 max-w-lg mx-auto">Upload an MCQ sheet and watch each question get
+                cross-referenced against surgical guidelines.</p>
+        </div>
+
+        <div class="bg-white border border-slate-100 rounded-2xl shadow-xl overflow-hidden max-w-3xl mx-auto">
+            <div class="bg-slate-900 px-6 py-3.5 flex items-center justify-between text-xs text-slate-400">
+                <div class="flex items-center space-x-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                    <span class="ml-2 font-mono tracking-tight text-slate-400">AI Medical Evaluator — Live
+                        Analysis</span>
+                </div>
+                <div class="bg-slate-800 px-2 py-0.5 rounded text-[10px] text-slate-300 font-mono">MCQ #247</div>
+            </div>
+
+            <div class="p-6 md:p-8">
+                <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">General Surgery • GI</span>
+                <p class="text-slate-800 font-medium text-base md:text-lg mt-3 mb-6 leading-relaxed">
+                    A 70-year-old chronic smoker is diagnosed with bladder cancer confined to the trigone with extension
+                    limited to the submucosa (T1). What is the most appropriate initial management?
+                </p>
+
+                <div class="space-y-2.5 mb-6">
+                    <div class="p-3.5 rounded-xl border border-slate-100 text-sm text-slate-600">A. Radical cystectomy
+                    </div>
+                    <div class="p-3.5 rounded-xl border border-slate-100 text-sm text-slate-600">B. Systemic
+                        chemotherapy</div>
+                    <div
+                        class="p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/30 text-sm text-emerald-900 font-medium flex justify-between items-center">
+                        <span>C. Transurethral resection of bladder tumor (TURBT)</span>
+                        <span
+                            class="text-[11px] bg-emerald-500 text-white font-bold px-2 py-0.5 rounded-md uppercase tracking-wider">Selected</span>
+                    </div>
+                    <div class="p-3.5 rounded-xl border border-slate-100 text-sm text-slate-600">D. Observation with
+                        repeat imaging</div>
+                </div>
+
+                <div class="border-t border-slate-100 pt-6 mt-6 bg-slate-50/60 -mx-8 -mb-8 p-8">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-1.5 text-emerald-600 font-bold text-xs tracking-wider">
+                            <span>✓ CORRECT</span>
+                        </div>
+                        <div class="text-xs text-slate-400">Confidence: <span
+                                class="font-mono font-bold text-slate-700">0.92</span></div>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-4">
+                        For T1 bladder cancer, TURBT followed by intravesical BCG is the standard initial management per
+                        EAU guidelines. This aligns with evidence from multiple clinical trials.
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-[10px] font-mono font-medium text-slate-500">
+                        <span class="bg-slate-200/50 px-2 py-0.5 rounded">PMID: 34561234</span>
+                        <span class="bg-slate-200/50 px-2 py-0.5 rounded">EAU Guidelines 2025</span>
+                        <span class="bg-slate-200/50 px-2 py-0.5 rounded">NCCN Bladder v3.1</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-6xl mx-auto px-8 py-24 border-t border-slate-200/50">
+        <div class="text-center mb-16">
+            <span class="text-[11px] font-bold uppercase tracking-widest text-blue-500 block mb-2">How It Works</span>
+            <h2 class="text-3xl font-semibold text-slate-800 tracking-tight">Three steps. Zero hassle.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-12">
+            <div>
+                <div class="font-serif text-5xl text-blue-600 font-light mb-4">01</div>
+                <h3 class="font-semibold text-lg text-slate-800 mb-2">Upload Your MCQ Sheet</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Drop your Excel or CSV file containing the MCQ set.
+                    Every question, marked answer, and option gets parsed instantly.</p>
+            </div>
+            <div>
+                <div class="font-serif text-5xl text-blue-600 font-light mb-4">02</div>
+                <h3 class="font-semibold text-lg text-slate-800 mb-2">AI Cross-References Evidence</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Each question is evaluated against ATLS, SAGES,
+                    Sabiston, PubMed, and modern surgical guidelines. No guesswork.</p>
+            </div>
+            <div>
+                <div class="font-serif text-5xl text-blue-600 font-light mb-4">03</div>
+                <h3 class="font-semibold text-lg text-slate-800 mb-2">Review & Export Results</h3>
+                <p class="text-slate-500 text-sm leading-relaxed">Get a clean dashboard with verdicts, confidence
+                    scores, reasoning, and evidence links. Export to CSV anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-slate-900 text-white py-24 px-8">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-16">
+                <span class="text-[11px] font-bold uppercase tracking-widest text-blue-400 block mb-2">Evaluation
+                    Tags</span>
+                <h2 class="text-3xl font-semibold tracking-tight">Every answer gets a verdict</h2>
+                <p class="text-slate-400 text-sm mt-2">No vague scores. Each MCQ is placed into one of three clear
+                    categories.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-800">
+                    <h3 class="text-emerald-400 font-bold text-lg mb-2">Correct</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Answer aligns with established surgical guidelines
+                        and modern consensus. Solid call.</p>
+                </div>
+                <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-800">
+                    <h3 class="text-rose-400 font-bold text-lg mb-2">Incorrect</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Answer is factually wrong, outdated, or clinically
+                        risky. Flagged with a clear explanation.</p>
+                </div>
+                <div class="bg-slate-800/40 p-6 rounded-2xl border border-slate-800">
+                    <h3 class="text-amber-400 font-bold text-lg mb-2">Medically Uncertain</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Ambiguous scenario or conflicting guidelines —
+                        needs a human eye. No guesswork here.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="max-w-4xl mx-auto text-center px-6 py-28">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-blue-500 block mb-2">Ready?</span>
+        <h2 class="text-3xl md:text-4xl font-semibold text-slate-900 tracking-tight mb-4">See it for yourself. Start
+            evaluating now.</h2>
+        <p class="text-slate-500 text-sm mb-8 max-w-md mx-auto">Your dashboard is already set up. Upload your MCQ sheet
+            and get instant AI verdicts.</p>
+        <a href="#"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-8 py-4 rounded-xl shadow-md inline-block transition text-sm tracking-wide">
+            Launch AI Evaluator Dashboard
+        </a>
+        <span class="block text-xs text-slate-400 mt-4">Opens your live dashboard in a new tab</span>
+    </section>
+
+    <footer class="bg-slate-50 border-t border-slate-200/70 py-20 px-8 text-sm text-slate-500">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row justify-between items-start gap-12">
+            <div>
+                <h3 class="text-slate-800 font-semibold mb-4 tracking-tight">Get in Touch</h3>
+                <p class="space-y-1.5 text-slate-600 font-medium">
+                    <span class="block">+91 89250 28885</span>
+                    <span class="block">+91 90432 51364</span>
+                    <a href="mailto:contact@bluesilicon.in"
+                        class="text-blue-600 hover:underline block pt-2 font-normal">contact@bluesilicon.in</a>
+                </p>
+            </div>
+            <div class="md:text-right">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block mb-1">Built &
+                    Maintained By</span>
+                <span class="text-slate-800 font-bold tracking-tight block text-xl font-serif italic">Blue Silicon
+                    InfoTech</span>
+                <span class="text-xs text-slate-400 block mt-0.5">Engineering intelligent solutions</span>
+                <p class="mt-6 text-xs text-slate-400">AI Medical Grading Platform • Handcrafted for Faculty 🎓</p>
+            </div>
+        </div>
+        <div
+            class="max-w-5xl mx-auto border-t border-slate-200/60 mt-16 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+            <p>© 2026 Blue Silicon InfoTech. All rights reserved.</p>
+            <p class="font-medium">Built with MuleRun</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
