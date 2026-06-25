@@ -1,0 +1,1117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MCQ Sheet Validation</title>
+    <style>
+      :root {
+        color: #111827;
+        background: #ffffff;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #ffffff;
+      }
+
+      main {
+        width: min(1180px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 30px 0 56px;
+      }
+
+      header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 25px;
+        font-weight: 750;
+        letter-spacing: 0;
+      }
+
+      .subtitle {
+        margin: 0;
+        color: #4b5563;
+        line-height: 1.45;
+      }
+
+      button,
+      .download {
+        min-height: 42px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background: #ffffff;
+        color: #111827;
+        font: inherit;
+        font-weight: 650;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      button:hover:not(:disabled),
+      .download:hover {
+        border-color: #111827;
+      }
+
+      button:disabled,
+      .download.disabled {
+        cursor: not-allowed;
+        opacity: 0.55;
+        pointer-events: none;
+      }
+
+      .primary {
+        border-color: #111827;
+        background: #111827;
+        color: #ffffff;
+        padding: 0 18px;
+      }
+
+      .secondary,
+      .download {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 16px;
+      }
+
+      .mode-tabs {
+        display: flex;
+        gap: 8px;
+        margin: 0 0 24px;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      .tab {
+        min-height: 40px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        border-radius: 0;
+        padding: 0 4px;
+        margin-right: 18px;
+      }
+
+      .tab.active {
+        border-bottom-color: #111827;
+      }
+
+      .view {
+        display: none;
+      }
+
+      .view.active {
+        display: block;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      .upload-panel {
+        display: grid;
+        gap: 10px;
+        margin: 0 0 16px;
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+      }
+
+      .upload-controls {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .file-input {
+        min-height: 42px;
+        max-width: 360px;
+        padding: 9px 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font: inherit;
+      }
+
+      .limit-input {
+        width: 96px;
+        min-height: 42px;
+        padding: 0 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font: inherit;
+      }
+
+      .upload-meta {
+        min-height: 22px;
+        color: #4b5563;
+        font-size: 14px;
+      }
+
+      .status {
+        min-height: 24px;
+        color: #4b5563;
+        font-size: 14px;
+      }
+
+      .error {
+        color: #b91c1c;
+      }
+
+      .warning-banner {
+        display: none;
+        margin: 0 0 12px;
+        padding: 12px 14px;
+        border: 1px solid #f59e0b;
+        border-radius: 8px;
+        background: #fffbeb;
+        color: #92400e;
+        font-size: 14px;
+        font-weight: 750;
+      }
+
+      .warning-banner.visible {
+        display: block;
+      }
+
+      .summary {
+        margin: 0 0 14px;
+        color: #374151;
+        font-weight: 650;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(130px, 1fr));
+        gap: 10px;
+        margin: 0 0 16px;
+      }
+
+      .summary-card {
+        border: 1px solid #e5e7eb;
+        border-radius: 8px;
+        padding: 12px;
+        background: #ffffff;
+      }
+
+      .summary-label {
+        margin: 0 0 6px;
+        color: #6b7280;
+        font-size: 12px;
+        font-weight: 750;
+        text-transform: uppercase;
+      }
+
+      .summary-value {
+        margin: 0;
+        color: #111827;
+        font-size: 24px;
+        font-weight: 800;
+        line-height: 1;
+      }
+
+      .filters {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 14px;
+      }
+
+      .filter-button {
+        min-height: 34px;
+        padding: 0 12px;
+        font-size: 14px;
+      }
+
+      .filter-button.active {
+        border-color: #111827;
+        background: #111827;
+        color: #ffffff;
+      }
+
+      .uncertain-help {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 22px;
+        height: 22px;
+        border: 1px solid #f59e0b;
+        border-radius: 50%;
+        color: #92400e;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: help;
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        border-top: 1px solid #e5e7eb;
+      }
+
+      table {
+        width: 100%;
+        min-width: 1320px;
+        border-collapse: collapse;
+        font-size: 14px;
+      }
+
+      th,
+      td {
+        padding: 11px 10px;
+        border-bottom: 1px solid #eef2f7;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        color: #374151;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0;
+        background: #f9fafb;
+      }
+
+      .col-id {
+        width: 86px;
+        white-space: nowrap;
+      }
+
+      .col-answer {
+        width: 120px;
+        white-space: nowrap;
+      }
+
+      .col-verdict {
+        width: 120px;
+        white-space: nowrap;
+      }
+
+      .col-final-status {
+        width: 230px;
+        white-space: nowrap;
+      }
+
+      .col-confidence {
+        width: 110px;
+        white-space: nowrap;
+      }
+
+      .question-cell {
+        min-width: 260px;
+      }
+
+      .reasoning-cell {
+        min-width: 330px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 26px;
+        padding: 0 9px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .badge.correct {
+        background: #ecfdf5;
+        color: #047857;
+      }
+
+      .badge.incorrect {
+        background: #fef2f2;
+        color: #b91c1c;
+      }
+
+      .badge.uncertain {
+        background: #fffbeb;
+        color: #b45309;
+      }
+
+      .badge.error-badge {
+        background: #f3f4f6;
+        color: #991b1b;
+      }
+
+      .evidence-cell {
+        min-width: 220px;
+      }
+
+      .evidence-source {
+        color: #374151;
+        line-height: 1.45;
+      }
+
+      details {
+        margin-top: 7px;
+      }
+
+      summary {
+        color: #111827;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      .evidence-list {
+        display: grid;
+        gap: 8px;
+        margin-top: 9px;
+      }
+
+      .evidence-chunk {
+        border-left: 3px solid #d1d5db;
+        padding-left: 10px;
+        color: #374151;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .demo-panel {
+        max-width: 920px;
+      }
+
+      .question-meta {
+        margin-bottom: 10px;
+        color: #6b7280;
+        font-size: 14px;
+      }
+
+      .question {
+        margin: 0 0 22px;
+        font-size: 21px;
+        line-height: 1.45;
+        font-weight: 650;
+      }
+
+      .options {
+        display: grid;
+        gap: 10px;
+        margin-bottom: 22px;
+      }
+
+      .option {
+        display: grid;
+        grid-template-columns: 42px 1fr;
+        align-items: start;
+        width: 100%;
+        padding: 13px 14px;
+        text-align: left;
+        line-height: 1.4;
+      }
+
+      .option.selected {
+        border-color: #2563eb;
+        background: #eff6ff;
+      }
+
+      .label {
+        font-weight: 800;
+      }
+
+      .result {
+        display: none;
+        border-top: 1px solid #e5e7eb;
+        padding-top: 24px;
+      }
+
+      .result.visible {
+        display: block;
+      }
+
+      .verdict {
+        display: inline-flex;
+        align-items: center;
+        min-height: 34px;
+        padding: 0 12px;
+        border-radius: 999px;
+        font-weight: 800;
+        margin-bottom: 16px;
+      }
+
+      .verdict.correct {
+        background: #ecfdf5;
+        color: #047857;
+      }
+
+      .verdict.incorrect {
+        background: #fef2f2;
+        color: #b91c1c;
+      }
+
+      .answer-line {
+        margin: 0 0 18px;
+        line-height: 1.45;
+      }
+
+      .sections {
+        display: grid;
+        gap: 16px;
+      }
+
+      section {
+        border-top: 1px solid #f3f4f6;
+        padding-top: 16px;
+      }
+
+      h2 {
+        margin: 0 0 7px;
+        font-size: 15px;
+        letter-spacing: 0;
+      }
+
+      p {
+        margin: 0;
+        color: #374151;
+        line-height: 1.55;
+      }
+
+      @media (max-width: 720px) {
+        main {
+          width: min(100vw - 24px, 1180px);
+          padding-top: 20px;
+        }
+
+        header {
+          flex-direction: column;
+        }
+
+        .toolbar,
+        .upload-controls,
+        .mode-tabs,
+        .filters {
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .summary-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .tab {
+          margin-right: 0;
+          text-align: left;
+        }
+
+        .primary,
+        .secondary,
+        .download {
+          width: 100%;
+        }
+
+        .question {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Medical MCQ Sheet Validation</h1>
+          <p class="subtitle">
+            Validate the current Excel MCQ set and review AI verdicts against marked answers.
+          </p>
+        </div>
+      </header>
+
+      <div class="mode-tabs" role="tablist" aria-label="Validation mode">
+        <button class="tab active" id="batchTab" type="button">MCQ set validation</button>
+        <button class="tab" id="demoTab" type="button">Single-MCQ demo mode</button>
+      </div>
+
+      <div class="view active" id="batchView">
+        <div class="toolbar">
+          <button class="primary" id="validateSheetButton" type="button">
+            Validate current MCQ sheet
+          </button>
+          <a class="download disabled" id="downloadCsv" href="/api/validation-report.csv" download>
+            Download CSV
+          </a>
+          <div class="status" id="batchStatus"></div>
+        </div>
+
+        <div class="upload-panel">
+          <div class="upload-controls">
+            <input
+              class="file-input"
+              id="mcqUploadFile"
+              type="file"
+              accept=".xlsx,.xls,.csv"
+            />
+            <button class="secondary" id="uploadValidateButton" type="button">
+              Upload teacher sheet to S3
+            </button>
+          </div>
+          <div class="upload-meta" id="uploadMeta">No uploaded MCQ sheet selected.</div>
+        </div>
+
+        <p class="summary" id="batchSummary">No validation report loaded.</p>
+        <div class="warning-banner" id="rateLimitBanner">
+          Most validations could not be completed due to API rate limits.
+        </div>
+
+        <div class="summary-grid" aria-label="Validation summary">
+          <div class="summary-card">
+            <p class="summary-label">Total validated</p>
+            <p class="summary-value" id="summaryTotal">0</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">Correct</p>
+            <p class="summary-value" id="summaryCorrect">0</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">Incorrect</p>
+            <p class="summary-value" id="summaryIncorrect">0</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">
+              Medical uncertain
+              <span
+                class="uncertain-help"
+                title="Medical uncertain means the AI could not validate the marked answer from trusted web evidence. It is not saying the answer is wrong; it needs human review."
+                aria-label="Medical uncertain means the AI could not validate the marked answer from trusted web evidence. It is not saying the answer is wrong; it needs human review."
+              >?</span>
+            </p>
+            <p class="summary-value" id="summaryUncertain">0</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">Validation failed</p>
+            <p class="summary-value" id="summaryErrors">0</p>
+          </div>
+          <div class="summary-card">
+            <p class="summary-label">Rate limited</p>
+            <p class="summary-value" id="summaryRateLimited">0</p>
+          </div>
+        </div>
+
+        <div class="filters" aria-label="Report filters">
+          <button class="filter-button active" data-filter="ALL" type="button">All</button>
+          <button class="filter-button" data-filter="CORRECT" type="button">Correct</button>
+          <button class="filter-button" data-filter="INCORRECT" type="button">Incorrect</button>
+          <button class="filter-button" data-filter="MEDICAL_UNCERTAIN" type="button">Uncertain</button>
+          <button class="filter-button" data-filter="VALIDATION_FAILED" type="button">Failed</button>
+          <button class="filter-button" data-filter="RATE_LIMITED" type="button">Rate limited</button>
+        </div>
+
+        <div class="table-wrap">
+          <table aria-label="MCQ validation report">
+            <thead>
+              <tr>
+                <th class="col-id">MCQ ID</th>
+                <th>Question</th>
+                <th class="col-answer">Marked answer</th>
+                <th class="col-answer">AI proposed answer</th>
+                <th class="col-verdict">Verdict</th>
+                <th class="col-final-status">Final review status</th>
+                <th class="col-confidence">Confidence</th>
+                <th>Reasoning</th>
+                <th>Evidence</th>
+              </tr>
+            </thead>
+            <tbody id="reportRows">
+              <tr>
+                <td colspan="9">Click "Validate current MCQ sheet" to load the report.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="view" id="demoView">
+        <div class="demo-panel">
+          <div class="toolbar">
+            <button class="secondary" id="loadSampleButton" type="button">Load sample MCQ</button>
+            <button class="primary" id="submitButton" type="button" disabled>Check answer</button>
+            <div class="status" id="status"></div>
+          </div>
+
+          <div class="question-meta" id="questionMeta">Load a sample MCQ to test explanations.</div>
+          <p class="question" id="questionText"></p>
+
+          <div class="options" id="options"></div>
+
+          <div class="result" id="result">
+            <div class="verdict" id="verdict"></div>
+            <p class="answer-line" id="correctAnswer"></p>
+
+            <div class="sections">
+              <section>
+                <h2 id="selectedHeading">Why selected answer is wrong</h2>
+                <p id="selectedExplanation"></p>
+              </section>
+              <section>
+                <h2>Why correct answer is right</h2>
+                <p id="correctExplanation"></p>
+              </section>
+              <section>
+                <h2>Clinical takeaway</h2>
+                <p id="clinicalTakeaway"></p>
+              </section>
+              <section>
+                <h2>AI reasoning</h2>
+                <p id="aiReasoning"></p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      const state = {
+        mcq: null,
+        selected: null,
+        reportRows: [],
+        activeFilter: "ALL",
+        emptyReportMessage: 'Click "Validate current MCQ sheet" to load the report.',
+      };
+
+      const batchTab = document.querySelector("#batchTab");
+      const demoTab = document.querySelector("#demoTab");
+      const batchView = document.querySelector("#batchView");
+      const demoView = document.querySelector("#demoView");
+      const validateSheetButton = document.querySelector("#validateSheetButton");
+      const mcqUploadFile = document.querySelector("#mcqUploadFile");
+      const uploadValidateButton = document.querySelector("#uploadValidateButton");
+      const uploadMeta = document.querySelector("#uploadMeta");
+      const downloadCsv = document.querySelector("#downloadCsv");
+      const batchStatus = document.querySelector("#batchStatus");
+      const batchSummary = document.querySelector("#batchSummary");
+      const rateLimitBanner = document.querySelector("#rateLimitBanner");
+      const reportRows = document.querySelector("#reportRows");
+      const summaryTotal = document.querySelector("#summaryTotal");
+      const summaryCorrect = document.querySelector("#summaryCorrect");
+      const summaryIncorrect = document.querySelector("#summaryIncorrect");
+      const summaryUncertain = document.querySelector("#summaryUncertain");
+      const summaryErrors = document.querySelector("#summaryErrors");
+      const summaryRateLimited = document.querySelector("#summaryRateLimited");
+      const filterButtons = document.querySelectorAll(".filter-button");
+
+      const questionMeta = document.querySelector("#questionMeta");
+      const questionText = document.querySelector("#questionText");
+      const optionsEl = document.querySelector("#options");
+      const submitButton = document.querySelector("#submitButton");
+      const loadSampleButton = document.querySelector("#loadSampleButton");
+      const statusEl = document.querySelector("#status");
+      const resultEl = document.querySelector("#result");
+      const verdictEl = document.querySelector("#verdict");
+      const correctAnswerEl = document.querySelector("#correctAnswer");
+      const selectedHeading = document.querySelector("#selectedHeading");
+      const selectedExplanation = document.querySelector("#selectedExplanation");
+      const correctExplanation = document.querySelector("#correctExplanation");
+      const clinicalTakeaway = document.querySelector("#clinicalTakeaway");
+      const aiReasoning = document.querySelector("#aiReasoning");
+
+      function setActiveView(viewName) {
+        const batchActive = viewName === "batch";
+        batchTab.classList.toggle("active", batchActive);
+        demoTab.classList.toggle("active", !batchActive);
+        batchView.classList.toggle("active", batchActive);
+        demoView.classList.toggle("active", !batchActive);
+      }
+
+      function setBatchStatus(message, isError = false) {
+        batchStatus.textContent = message;
+        batchStatus.className = isError ? "status error" : "status";
+      }
+
+      function setStatus(message, isError = false) {
+        statusEl.textContent = message;
+        statusEl.className = isError ? "status error" : "status";
+      }
+
+      function escapeText(value) {
+        return String(value ?? "");
+      }
+
+      function verdictClass(verdict) {
+        const normalized = String(verdict || "").toLowerCase();
+        if (normalized === "correct") return "badge correct";
+        if (normalized === "incorrect") return "badge incorrect";
+        if (normalized === "validation_failed" || normalized === "rate_limited") return "badge error-badge";
+        return "badge uncertain";
+      }
+
+      function displayVerdict(row) {
+        const status = String(row.verdict || "").toUpperCase();
+        if (status === "UNCERTAIN" || status === "MEDICAL_UNCERTAIN") return "Medical uncertain";
+        if (status === "VALIDATION_FAILED") return "Validation failed";
+        return status || "MEDICAL_UNCERTAIN";
+      }
+
+      function displayFinalReviewStatus(row) {
+        return String(row.final_review_status || "").toUpperCase();
+      }
+
+      function rowStatus(row) {
+        return String(row.status || row.verdict || "MEDICAL_UNCERTAIN").toUpperCase();
+      }
+
+      function renderSummary(summary) {
+        summaryTotal.textContent = summary?.total_validated ?? 0;
+        summaryCorrect.textContent = summary?.correct ?? 0;
+        summaryIncorrect.textContent = summary?.incorrect ?? 0;
+        summaryUncertain.textContent = summary?.uncertain ?? 0;
+        summaryErrors.textContent = summary?.errors ?? 0;
+        summaryRateLimited.textContent = summary?.rate_limited ?? 0;
+        const total = Number(summary?.total_validated ?? 0);
+        const failed = Number(summary?.validation_failed ?? summary?.errors ?? 0);
+        const rateLimited = Number(summary?.rate_limited ?? 0);
+        const showBanner =
+          Boolean(summary?.rate_limit_banner) ||
+          (total > 0 && failed / total > 0.5 && rateLimited > 0);
+        rateLimitBanner.classList.toggle("visible", showBanner);
+      }
+
+      function resetBatchFilter() {
+        state.activeFilter = "ALL";
+        filterButtons.forEach((button) => {
+          button.classList.toggle("active", button.dataset.filter === "ALL");
+        });
+      }
+
+      function renderEvidence(row) {
+        const cell = document.createElement("td");
+        cell.className = "evidence-cell";
+
+        const source = document.createElement("div");
+        source.className = "evidence-source";
+        source.textContent = escapeText(row.evidence_sources) || "No evidence sources";
+        cell.appendChild(source);
+
+        const chunks = Array.isArray(row.evidence) ? row.evidence : [];
+        if (!chunks.length) return cell;
+
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Show retrieved evidence";
+        details.appendChild(summary);
+
+        const list = document.createElement("div");
+        list.className = "evidence-list";
+        for (const chunk of chunks) {
+          const item = document.createElement("div");
+          item.className = "evidence-chunk";
+          const chunkId = chunk?.chunk_id ? `#${chunk.chunk_id}` : "";
+          const sourceName = chunk?.source ? `${chunk.source}${chunkId}` : chunkId;
+          item.textContent = `${sourceName ? `${sourceName}: ` : ""}${chunk?.text || ""}`;
+          list.appendChild(item);
+        }
+
+        details.appendChild(list);
+        cell.appendChild(details);
+        return cell;
+      }
+
+      function filteredRows() {
+        if (state.activeFilter === "ALL") return state.reportRows;
+        if (state.activeFilter === "RATE_LIMITED") {
+          return state.reportRows.filter((row) => row.error_type === "RATE_LIMITED");
+        }
+        if (state.activeFilter === "MEDICAL_UNCERTAIN") {
+          return state.reportRows.filter((row) => ["MEDICAL_UNCERTAIN", "UNCERTAIN"].includes(rowStatus(row)));
+        }
+        return state.reportRows.filter((row) => rowStatus(row) === state.activeFilter);
+      }
+
+      function renderReport() {
+        const rows = filteredRows();
+        reportRows.innerHTML = "";
+        if (!rows.length) {
+          const empty = document.createElement("tr");
+          const cell = document.createElement("td");
+          cell.colSpan = 9;
+          cell.textContent = state.reportRows.length
+            ? "No MCQs match this filter."
+            : state.emptyReportMessage;
+          empty.appendChild(cell);
+          reportRows.appendChild(empty);
+          return;
+        }
+
+        const fragment = document.createDocumentFragment();
+
+        for (const row of rows) {
+          const tr = document.createElement("tr");
+
+          const id = document.createElement("td");
+          id.className = "col-id";
+          id.textContent = escapeText(row.mcq_id);
+          tr.appendChild(id);
+
+          const question = document.createElement("td");
+          question.className = "question-cell";
+          question.textContent = escapeText(row.question);
+          tr.appendChild(question);
+
+          const marked = document.createElement("td");
+          marked.className = "col-answer";
+          marked.textContent = escapeText(row.marked_answer);
+          tr.appendChild(marked);
+
+          const proposed = document.createElement("td");
+          proposed.className = "col-answer";
+          proposed.textContent = escapeText(row.proposed_answer);
+          tr.appendChild(proposed);
+
+          const verdict = document.createElement("td");
+          verdict.className = "col-verdict";
+          const badge = document.createElement("span");
+          badge.className = verdictClass(row.verdict);
+          badge.textContent = displayVerdict(row);
+          verdict.appendChild(badge);
+          tr.appendChild(verdict);
+
+          const finalStatus = document.createElement("td");
+          finalStatus.className = "col-final-status";
+          const finalStatusText = displayFinalReviewStatus(row);
+          if (finalStatusText) {
+            const finalBadge = document.createElement("span");
+            finalBadge.className = verdictClass(finalStatusText);
+            finalBadge.textContent = finalStatusText;
+            finalStatus.appendChild(finalBadge);
+          }
+          tr.appendChild(finalStatus);
+
+          const confidence = document.createElement("td");
+          confidence.className = "col-confidence";
+          const value = Number(row.confidence);
+          confidence.textContent = Number.isFinite(value) ? value.toFixed(2) : "";
+          tr.appendChild(confidence);
+
+          const reasoning = document.createElement("td");
+          reasoning.className = "reasoning-cell";
+          reasoning.textContent = escapeText(row.reasoning);
+          tr.appendChild(reasoning);
+
+          tr.appendChild(renderEvidence(row));
+
+          fragment.appendChild(tr);
+        }
+
+        reportRows.appendChild(fragment);
+      }
+
+      async function validateCurrentSheet() {
+        validateSheetButton.disabled = true;
+        downloadCsv.classList.add("disabled");
+        setBatchStatus("Loading validation report...");
+        try {
+          const response = await fetch("/api/validate-current-sheet", { method: "POST" });
+          if (!response.ok) {
+            const detail = await response.json().catch(() => ({}));
+            throw new Error(detail.detail || "Could not load validation report.");
+          }
+          const data = await response.json();
+          state.reportRows = data.rows;
+          state.emptyReportMessage = data.message || "No valid MCQs found";
+          resetBatchFilter();
+          renderSummary(data.summary);
+          renderReport();
+          batchSummary.textContent = `${data.count} of ${data.total_mcqs} MCQs validated from ${data.sheet}.`;
+          downloadCsv.classList.toggle("disabled", !data.rows.length);
+          setBatchStatus(data.message || "Report ready.");
+        } catch (error) {
+          setBatchStatus(error.message, true);
+        } finally {
+          validateSheetButton.disabled = false;
+        }
+      }
+
+      async function uploadTeacherSheet() {
+        const file = mcqUploadFile.files?.[0];
+        if (!file) {
+          setBatchStatus("Choose an MCQ sheet before uploading.", true);
+          return;
+        }
+
+        validateSheetButton.disabled = true;
+        uploadValidateButton.disabled = true;
+        state.reportRows = [];
+        state.emptyReportMessage = "Waiting for current batch validation.";
+        resetBatchFilter();
+        renderSummary({});
+        renderReport();
+        downloadCsv.classList.add("disabled");
+        uploadMeta.textContent = `Uploading ${file.name} to S3...`;
+        setBatchStatus("Converting and uploading teacher sheet...");
+
+        try {
+          const formData = new FormData();
+          formData.append("file", file);
+          const response = await fetch("/api/upload-to-s3", {
+            method: "POST",
+            body: formData,
+          });
+          if (!response.ok) {
+            const detail = await response.json().catch(() => ({}));
+            throw new Error(detail.detail || "Could not upload teacher sheet.");
+          }
+
+          const data = await response.json();
+          batchSummary.textContent = `Uploaded ${data.original_filename || data.uploaded_filename || file.name} to S3.`;
+          const databricksStatus = data.databricks_triggered
+            ? `Databricks job triggered; run ID: ${data.databricks_run_id || "n/a"}.`
+            : (data.databricks_message || "Databricks job was not triggered.");
+          uploadMeta.textContent = `${data.message || "Upload complete."} Batch: ${data.batch_id || "n/a"}; input path: ${data.input_path || data.s3_uri || "n/a"}. ${databricksStatus}`;
+          setBatchStatus(data.databricks_triggered ? "S3 upload complete. Databricks job triggered." : "S3 upload complete. Databricks job not triggered.");
+        } catch (error) {
+          setBatchStatus(error.message, true);
+          uploadMeta.textContent = `${file.name} selected.`;
+        } finally {
+          validateSheetButton.disabled = false;
+          uploadValidateButton.disabled = false;
+        }
+      }
+
+      function clearResult() {
+        resultEl.classList.remove("visible");
+        verdictEl.textContent = "";
+        correctAnswerEl.textContent = "";
+        selectedExplanation.textContent = "";
+        correctExplanation.textContent = "";
+        clinicalTakeaway.textContent = "";
+        aiReasoning.textContent = "";
+      }
+
+      function renderQuestion(mcq) {
+        state.mcq = mcq;
+        state.selected = null;
+        questionMeta.textContent = `MCQ ID: ${mcq.mcq_id}`;
+        questionText.textContent = mcq.question;
+        optionsEl.innerHTML = "";
+        clearResult();
+        submitButton.disabled = true;
+        setStatus("");
+
+        for (const label of ["A", "B", "C", "D"]) {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "option";
+          button.dataset.option = label;
+          button.innerHTML = `<span class="label">${label}</span><span></span>`;
+          button.querySelector("span:last-child").textContent = mcq.options[label] || "";
+          button.addEventListener("click", () => {
+            state.selected = label;
+            document.querySelectorAll(".option").forEach((node) => {
+              node.classList.toggle("selected", node.dataset.option === label);
+            });
+            submitButton.disabled = false;
+            clearResult();
+          });
+          optionsEl.appendChild(button);
+        }
+      }
+
+      async function loadSampleQuestion() {
+        loadSampleButton.disabled = true;
+        submitButton.disabled = true;
+        setStatus("Loading sample MCQ...");
+        try {
+          const response = await fetch("/api/sample-mcq");
+          if (!response.ok) throw new Error("Could not load a sample MCQ.");
+          renderQuestion(await response.json());
+        } catch (error) {
+          setStatus(error.message, true);
+        } finally {
+          loadSampleButton.disabled = false;
+        }
+      }
+
+      async function checkAnswer() {
+        if (!state.mcq || !state.selected) return;
+        submitButton.disabled = true;
+        loadSampleButton.disabled = true;
+        setStatus("Asking AI for explanation...");
+        clearResult();
+
+        try {
+          const response = await fetch("/api/explain-answer", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              mcq_id: state.mcq.mcq_id,
+              selected_answer: state.selected,
+            }),
+          });
+          if (!response.ok) {
+            const detail = await response.json().catch(() => ({}));
+            throw new Error(detail.detail || "Could not check the answer.");
+          }
+
+          const data = await response.json();
+          if (data.is_validation_completed === false) {
+            verdictEl.textContent = data.error_type === "RATE_LIMITED"
+              ? "Rate limited — validation not completed"
+              : "Validation failed — validation not completed";
+            verdictEl.className = "verdict incorrect";
+            correctAnswerEl.textContent = "";
+          } else {
+            verdictEl.textContent = data.is_correct ? "Correct" : "Incorrect";
+            verdictEl.className = data.is_correct ? "verdict correct" : "verdict incorrect";
+            correctAnswerEl.textContent = `Correct answer: ${data.correct_answer}. ${
+              data.correct_answer_text || ""
+            }`;
+          }
+          selectedHeading.textContent = data.is_correct
+            ? "Why selected answer is right"
+            : "Why selected answer is wrong";
+          selectedExplanation.textContent = data.why_selected_answer_is_wrong;
+          correctExplanation.textContent = data.why_correct_answer_is_right;
+          clinicalTakeaway.textContent = data.clinical_takeaway;
+          aiReasoning.textContent = data.ai_reasoning;
+          resultEl.classList.add("visible");
+          setStatus("");
+        } catch (error) {
+          setStatus(error.message, true);
+        } finally {
+          submitButton.disabled = false;
+          loadSampleButton.disabled = false;
+        }
+      }
+
+      batchTab.addEventListener("click", () => setActiveView("batch"));
+      demoTab.addEventListener("click", () => setActiveView("demo"));
+      filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          state.activeFilter = button.dataset.filter;
+          filterButtons.forEach((node) => {
+            node.classList.toggle("active", node === button);
+          });
+          renderReport();
+        });
+      });
+      validateSheetButton.addEventListener("click", validateCurrentSheet);
+      uploadValidateButton.addEventListener("click", uploadTeacherSheet);
+      mcqUploadFile.addEventListener("change", () => {
+        const file = mcqUploadFile.files?.[0];
+        uploadMeta.textContent = file
+          ? `${file.name} selected. The dashboard accepts .xlsx, .xls, and .csv files.`
+          : "No uploaded MCQ sheet selected.";
+      });
+      loadSampleButton.addEventListener("click", loadSampleQuestion);
+      submitButton.addEventListener("click", checkAnswer);
+    </script>
+  </body>
+</html>

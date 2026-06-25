@@ -1,0 +1,15 @@
+__pycache__/
+.DS_Store
+reference_index/*
+!reference_index/.gitkeep
+reports/*
+!reports/.gitkeep
+!reports/batch_api/
+reports/batch_api/*
+!reports/batch_api/.gitkeep
+!reports/batch_api/inputs/
+!reports/batch_api/outputs/
+reports/batch_api/inputs/*
+reports/batch_api/outputs/*
+!reports/batch_api/inputs/.gitkeep
+!reports/batch_api/outputs/.gitkeep
