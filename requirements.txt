@@ -1,0 +1,11 @@
+groq
+python-dotenv
+boto3
+whoosh
+pandas
+openpyxl
+xlrd
+scikit-learn
+python-multipart
+fastapi
+uvicorn
